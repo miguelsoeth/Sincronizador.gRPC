@@ -1,0 +1,15 @@
+[
+  {
+    "Name": "Nodes",
+    "Projects": [
+      {
+        "Path": "Sincronizador.NodeB\\Sincronizador.NodeB.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "Sincronizador.NodeA\\Sincronizador.NodeA.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]

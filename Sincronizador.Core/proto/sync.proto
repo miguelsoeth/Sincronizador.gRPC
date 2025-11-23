@@ -1,0 +1,31 @@
+﻿syntax = "proto3";
+
+package syncdrive;
+
+service SyncService {
+  // Streaming bidirecional: ambos enviam e recebem eventos continuamente
+  rpc Sync(stream FileEvent) returns (stream FileEvent);
+}
+
+message FileEvent {
+  string originId = 1;        // identificador único do nó que gerou o evento
+  string filePath = 2;        // caminho relativo do arquivo dentro da pasta sincronizada
+  string sha256 = 3;          // hash do arquivo (hex) - vazio quando deletado
+  int64 size = 4;             // tamanho do arquivo
+  int64 modifiedTicks = 5;    // timestamp UTC em ticks
+  EventType type = 6;         // tipo do evento
+  bytes chunk = 7;            // dados do chunk, quando enviado
+  int32 chunkIndex = 8;       // índice do chunk (0,1,2...)
+  bool isLastChunk = 9;       // indica se é o último chunk do arquivo
+  string oldPath = 10;        // caminho antigo do arquivo para renomear
+}
+
+enum EventType {
+  CREATE = 0;          // arquivo novo
+  MODIFY = 1;          // arquivo alterado
+  DELETE = 2;          // arquivo apagado
+  REQUEST_CONTENT = 3; // peer solicitando o conteúdo completo do arquivo
+  CHUNK = 4;           // parte do arquivo sendo enviada
+  END_CHUNK = 5;       // marca finalização do envio  
+  RENAME = 6; // ADICIONE
+}
